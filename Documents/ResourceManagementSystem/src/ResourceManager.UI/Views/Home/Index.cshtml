@@ -1,0 +1,102 @@
+﻿@model List<Resource>
+@{
+    ViewData["Title"] = "Strona główna";
+}
+
+<div class="text-center">
+    <h1 class="display-4">System zarządzania zasobami</h1>
+    <p class="lead">Witaj w systemie zarządzania zasobami firmowymi</p>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h3>Statystyki zasobów</h3>
+            </div>
+            <div class="card-body">
+                <h4>Łączna liczba zasobów: @Model.Count</h4>
+                <p>Dostępne: @Model.Count(r => r.IsAvailable)</p>
+                <p>Zajęte: @Model.Count(r => !r.IsAvailable)</p>
+                <a href="/Resources" class="btn btn-primary">Zarządzaj zasobami</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3>Użytkownicy</h3>
+            </div>
+            <div class="card-body">
+                @{
+                    var users = ViewBag.Users as List<User> ?? new List<User>();
+                }
+                <h4>Łączna liczba użytkowników: @users.Count</h4>
+                <p>Administratorzy: @users.Count(u => u.Role == "Admin")</p>
+                <p>Użytkownicy: @users.Count(u => u.Role == "User")</p>
+                <a href="/Users" class="btn btn-success">Zarządzaj użytkownikami</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h3>Ostatnio dodane zasoby</h3>
+            </div>
+            <div class="card-body">
+                @if (Model.Any())
+                {
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Nazwa</th>
+                                <th>Typ</th>
+                                <th>Status</th>
+                                <th>Ostatnia modyfikacja</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var resource in Model.OrderByDescending(r => r.LastModified).Take(5))
+                            {
+                                <tr>
+                                    <td>@resource.Name</td>
+                                    <td>@resource.Type</td>
+                                    <td>
+                                        @if (resource.IsAvailable)
+                                        {
+                                            <span class="badge bg-success">Dostępny</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Zajęty</span>
+                                        }
+                                    </td>
+                                    <td>@resource.LastModified.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Brak zasobów w systemie. <a href="/Resources/Create">Dodaj pierwszy zasób</a></p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4" role="alert">
+    <h4 class="alert-heading">ℹ️ Funkcje systemu:</h4>
+    <ul>
+        <li>Zarządzanie zasobami (sprzęt, pomieszczenia, dane)</li>
+        <li>Zarządzanie użytkownikami i rolami</li>
+        <li>Synchronizacja w czasie rzeczywistym (SignalR)</li>
+        <li>REST API z dokumentacją Swagger</li>
+        <li>Automatyczne aktualizacje interfejsu</li>
+    </ul>
+</div>

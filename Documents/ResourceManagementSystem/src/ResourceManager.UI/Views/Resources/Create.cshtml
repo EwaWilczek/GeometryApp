@@ -1,0 +1,54 @@
+﻿@model Resource
+@{
+    ViewData["Title"] = "Dodaj zasób";
+    var users = ViewBag.Users as List<User> ?? new List<User>();
+}
+
+<h2>Dodaj nowy zasób</h2>
+
+<form method="post" class="mt-4">
+    <div class="mb-3">
+        <label for="Name" class="form-label">Nazwa zasobu *</label>
+        <input type="text" class="form-control" id="Name" name="Name" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="Type" class="form-label">Typ *</label>
+        <select class="form-control" id="Type" name="Type" required>
+            <option value="">-- Wybierz typ --</option>
+            <option value="Equipment">Sprzęt</option>
+            <option value="Room">Pomieszczenie</option>
+            <option value="ProjectData">Dane projektowe</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="Description" class="form-label">Opis</label>
+        <textarea class="form-control" id="Description" name="Description" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="IsAvailable" name="IsAvailable" checked />
+            <label class="form-check-label" for="IsAvailable">
+                Dostępny
+            </label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="AssignedToUserId" class="form-label">Przypisz do użytkownika</label>
+        <select class="form-control" id="AssignedToUserId" name="AssignedToUserId">
+            <option value="">-- Brak przypisania --</option>
+            @foreach (var user in users)
+            {
+                <option value="@user.Id">@user.Username (@user.Email)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">💾 Zapisz</button>
+        <a href="/Resources" class="btn btn-secondary">↩️ Anuluj</a>
+    </div>
+</form>

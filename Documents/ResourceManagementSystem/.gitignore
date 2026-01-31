@@ -1,0 +1,19 @@
+﻿## Ignore Visual Studio temporary files, build results
+*.suo
+*.user
+*.userosscache
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+.vs/
+.vscode/
+*.nupkg
+packages/
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.log

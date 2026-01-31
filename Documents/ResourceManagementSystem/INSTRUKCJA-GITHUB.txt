@@ -1,0 +1,55 @@
+﻿# =======================================================
+# INSTRUKCJA: Jak wysłać projekt na GitHub
+# =======================================================
+
+## KROK 1: Uzyskaj Personal Access Token (PAT)
+
+1. Zaloguj się na GitHub.com
+2. Przejdź do: https://github.com/settings/tokens
+3. Kliknij "Generate new token" -> "Generate new token (classic)"
+4. Nazwa tokena: "ResourceManagementSystem"
+5. Zaznacz uprawnienie: ✓ repo (pełny dostęp)
+6. Kliknij "Generate token"
+7. SKOPIUJ TOKEN (zobaczysz go tylko raz!)
+
+## KROK 2: Upewnij się, że repozytorium istnieje na GitHub
+
+1. Przejdź na: https://github.com/EwaWilczek
+2. Sprawdź czy repozytorium "ResourceManagementSystem" istnieje
+3. Jeśli nie, utwórz je:
+   - Kliknij "New repository"
+   - Nazwa: ResourceManagementSystem
+   - Pozostaw PUSTE (bez README, bez .gitignore)
+   - Kliknij "Create repository"
+
+## KROK 3: Wypchnij kod
+
+Otwórz PowerShell w folderze projektu i uruchom:
+
+```powershell
+.\push-to-github.ps1
+```
+
+Gdy zostaniesz zapytany o hasło, wklej swój Personal Access Token!
+
+## KROK 4: Sprawdź wynik
+
+Przejdź na: https://github.com/EwaWilczek/ResourceManagementSystem
+
+Powinieneś zobaczyć cały projekt!
+
+# =======================================================
+# ALTERNATYWNA METODA (ręczna)
+# =======================================================
+
+Jeśli skrypt nie działa, wykonaj ręcznie:
+
+```powershell
+cd C:\Users\wilcz\Documents\ResourceManagementSystem
+& "C:\Program Files\Git\bin\git.exe" push -u origin main
+```
+
+Gdy pojawi się zapytanie o username: EwaWilczek
+Gdy pojawi się zapytanie o password: <wklej token>
+
+# =======================================================

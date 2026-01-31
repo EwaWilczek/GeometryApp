@@ -1,0 +1,83 @@
+﻿@model List<Resource>
+@{
+    ViewData["Title"] = "Zasoby";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Lista zasobów</h2>
+    <a href="/Resources/Create" class="btn btn-primary">➕ Dodaj zasób</a>
+</div>
+
+@if (Model.Any())
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nazwa</th>
+                <th>Typ</th>
+                <th>Opis</th>
+                <th>Status</th>
+                <th>Przypisany do</th>
+                <th>Ostatnia modyfikacja</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var resource in Model)
+            {
+                <tr>
+                    <td>@resource.Id</td>
+                    <td><strong>@resource.Name</strong></td>
+                    <td>
+                        @if (resource.Type == "Equipment")
+                        {
+                            <span class="badge bg-primary">🔧 Sprzęt</span>
+                        }
+                        else if (resource.Type == "Room")
+                        {
+                            <span class="badge bg-info">🏠 Pomieszczenie</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">📁 @resource.Type</span>
+                        }
+                    </td>
+                    <td>@resource.Description</td>
+                    <td>
+                        @if (resource.IsAvailable)
+                        {
+                            <span class="badge bg-success">✅ Dostępny</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">❌ Zajęty</span>
+                        }
+                    </td>
+                    <td>
+                        @if (resource.AssignedToUser != null)
+                        {
+                            <text>@resource.AssignedToUser.Username</text>
+                        }
+                        else
+                        {
+                            <text>-</text>
+                        }
+                    </td>
+                    <td>@resource.LastModified.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>
+                        <a href="/Resources/Edit/@resource.Id" class="btn btn-sm btn-warning">✏️ Edytuj</a>
+                        <a href="/Resources/Delete/@resource.Id" class="btn btn-sm btn-danger">🗑️ Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">
+        <p>Brak zasobów w systemie.</p>
+        <a href="/Resources/Create" class="btn btn-primary">Dodaj pierwszy zasób</a>
+    </div>
+}

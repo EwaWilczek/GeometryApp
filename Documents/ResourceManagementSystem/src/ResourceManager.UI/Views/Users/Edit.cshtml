@@ -1,0 +1,36 @@
+﻿@model User
+@{
+    ViewData["Title"] = "Edytuj użytkownika";
+}
+
+<h2>Edytuj użytkownika: @Model.Username</h2>
+
+<form method="post" class="mt-4">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" name="CreatedAt" value="@Model.CreatedAt" />
+    <input type="hidden" name="PasswordHash" value="@Model.PasswordHash" />
+
+    <div class="mb-3">
+        <label for="Username" class="form-label">Nazwa użytkownika *</label>
+        <input type="text" class="form-control" id="Username" name="Username" value="@Model.Username" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="Email" class="form-label">Email *</label>
+        <input type="email" class="form-control" id="Email" name="Email" value="@Model.Email" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="Role" class="form-label">Rola *</label>
+        <select class="form-control" id="Role" name="Role" required>
+            <option value="Admin" @(Model.Role == "Admin" ? "selected" : "")>Administrator</option>
+            <option value="Manager" @(Model.Role == "Manager" ? "selected" : "")>Manager</option>
+            <option value="User" @(Model.Role == "User" ? "selected" : "")>Użytkownik</option>
+        </select>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-warning">💾 Aktualizuj</button>
+        <a href="/Users" class="btn btn-secondary">↩️ Anuluj</a>
+    </div>
+</form>

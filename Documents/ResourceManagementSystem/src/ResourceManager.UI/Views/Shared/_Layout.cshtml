@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Resource Manager</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-primary mb-3">
+            <div class="container">
+                <a class="navbar-brand" href="/">Resource Manager</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Strona główna</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Resources">Zasoby</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/Users">Użytkownicy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - Resource Manager - System zarządzania zasobami
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@latest/dist/browser/signalr.min.js"></script>
+    
+    <script>
+        // SignalR - synchronizacja w czasie rzeczywistym
+        const connection = new signalR.HubConnectionBuilder()
+            .withUrl("https://localhost:7001/synchub")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("ResourceUpdated", (resource) => {
+            console.log("Zasób zaktualizowany:", resource);
+            // Odśwież stronę, aby pokazać zmiany
+            if (window.location.pathname.includes("Resources")) {
+                location.reload();
+            }
+        });
+
+        connection.on("UserUpdated", (user) => {
+            console.log("Użytkownik zaktualizowany:", user);
+            if (window.location.pathname.includes("Users")) {
+                location.reload();
+            }
+        });
+
+        connection.start()
+            .then(() => console.log("SignalR połączony!"))
+            .catch(err => console.error("Błąd SignalR:", err));
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

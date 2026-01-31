@@ -1,0 +1,57 @@
+﻿@model Resource
+@{
+    ViewData["Title"] = "Edytuj zasób";
+    var users = ViewBag.Users as List<User> ?? new List<User>();
+}
+
+<h2>Edytuj zasób: @Model.Name</h2>
+
+<form method="post" class="mt-4">
+    <input type="hidden" name="Id" value="@Model.Id" />
+
+    <div class="mb-3">
+        <label for="Name" class="form-label">Nazwa zasobu *</label>
+        <input type="text" class="form-control" id="Name" name="Name" value="@Model.Name" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="Type" class="form-label">Typ *</label>
+        <select class="form-control" id="Type" name="Type" required>
+            <option value="Equipment" @(Model.Type == "Equipment" ? "selected" : "")>Sprzęt</option>
+            <option value="Room" @(Model.Type == "Room" ? "selected" : "")>Pomieszczenie</option>
+            <option value="ProjectData" @(Model.Type == "ProjectData" ? "selected" : "")>Dane projektowe</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="Description" class="form-label">Opis</label>
+        <textarea class="form-control" id="Description" name="Description" rows="3">@Model.Description</textarea>
+    </div>
+
+    <div class="mb-3">
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="IsAvailable" name="IsAvailable" @(Model.IsAvailable ? "checked" : "") />
+            <label class="form-check-label" for="IsAvailable">
+                Dostępny
+            </label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label for="AssignedToUserId" class="form-label">Przypisz do użytkownika</label>
+        <select class="form-control" id="AssignedToUserId" name="AssignedToUserId">
+            <option value="">-- Brak przypisania --</option>
+            @foreach (var user in users)
+            {
+                <option value="@user.Id" @(Model.AssignedToUserId == user.Id ? "selected" : "")>
+                    @user.Username (@user.Email)
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-warning">💾 Aktualizuj</button>
+        <a href="/Resources" class="btn btn-secondary">↩️ Anuluj</a>
+    </div>
+</form>
