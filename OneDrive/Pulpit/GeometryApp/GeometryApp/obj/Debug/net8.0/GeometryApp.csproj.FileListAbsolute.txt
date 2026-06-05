@@ -1,0 +1,15 @@
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\bin\Debug\net8.0\GeometryApp.exe
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\bin\Debug\net8.0\GeometryApp.deps.json
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\bin\Debug\net8.0\GeometryApp.runtimeconfig.json
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\bin\Debug\net8.0\GeometryApp.dll
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\bin\Debug\net8.0\GeometryApp.pdb
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.AssemblyInfoInputs.cache
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.AssemblyInfo.cs
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.csproj.CoreCompileInputs.cache
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.sourcelink.json
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.dll
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\refint\GeometryApp.dll
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.pdb
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\GeometryApp.genruntimeconfig.cache
+C:\Users\wilcz\OneDrive\Pulpit\GeometryApp\GeometryApp\obj\Debug\net8.0\ref\GeometryApp.dll
